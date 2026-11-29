@@ -1,5 +1,5 @@
 import { sideQuests } from '../content';
-import { ArrowUpRight, CropMarks, PageIntro } from '../components/ui';
+import { ArrowUpRight, MarginNote, PageIntro } from '../components/ui';
 
 export const metadata = {
   title: 'Side quests',
@@ -7,74 +7,56 @@ export const metadata = {
     'Projects, experiments, and half-finished ideas: Whatsinthebox, medical assistants, social networks, computer vision, and this website.',
 };
 
+/* Shipped quests run solid to an end point; archived ones trail off. */
+function Branch({ shipped }) {
+  return (
+    <svg viewBox="0 0 80 24" aria-hidden="true" className="branch">
+      <path
+        d="M8 0 C 8 8, 24 11.5, 68 11.5"
+        className={shipped ? undefined : 'branch-faded'}
+      />
+      <circle cx="68" cy="11.5" r="5" className={shipped ? 'branch-end' : 'branch-open'} />
+    </svg>
+  );
+}
+
 export default function SideQuestsPage() {
   return (
     <PageIntro
-      number="02"
-      label="Side quests"
       title="Experiments that escaped the workbench."
-      meta={`${sideQuests.length.toString().padStart(2, '0')} files`}
-      note="Projects, experiments, and half-finished ideas. Kept as they were, not cleaned up."
+      note="Some things shipped; some taught me enough and stopped."
     >
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <MarginNote className="mb-8">Kept as they were, not cleaned up.</MarginNote>
+
+      <ul>
         {sideQuests.map((quest) => (
-          <article key={quest.id} className="paper-card paper-card-tint flex h-full flex-col p-5">
-            <CropMarks />
-
-            <div className="flex items-center justify-between gap-3">
-              <span className="label text-[var(--petrol)]">{quest.id}</span>
-              <span className="label flex items-center gap-1.5 text-[0.56rem]">
-                <span className="status-dot" />
-                {quest.status}
-              </span>
+          <li key={quest.title} className="quest">
+            <Branch shipped={quest.status === 'Shipped'} />
+            <div className="min-w-0 pb-14">
+              <h2 className="serif text-3xl leading-tight">
+                {quest.href ? (
+                  <a
+                    className="title-link"
+                    href={quest.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    {quest.title}
+                    <ArrowUpRight className="ml-1 inline h-4 w-4" />
+                  </a>
+                ) : (
+                  quest.title
+                )}
+              </h2>
+              <p className="entry-when mt-1">
+                {quest.status}, {quest.year.replace(' —', ' onwards')}
+              </p>
+              <p className="mt-3 max-w-2xl leading-relaxed text-[var(--ink-soft)]">{quest.body}</p>
+              <p className="mt-2 text-sm text-[var(--muted)]">{quest.stack.join(', ')}</p>
             </div>
-
-            <div className="mt-7 flex items-start justify-between gap-4">
-              <h2 className="serif text-2xl leading-tight">{quest.title}</h2>
-              {quest.href ? (
-                <a
-                  href={quest.href}
-                  target={quest.external ? '_blank' : undefined}
-                  rel={quest.external ? 'noreferrer noopener' : undefined}
-                  aria-label={`Open ${quest.title}`}
-                  className="mt-1 shrink-0 text-[var(--petrol)] transition-transform duration-200 hover:-translate-y-0.5 hover:translate-x-0.5"
-                >
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-              ) : null}
-            </div>
-
-            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{quest.body}</p>
-
-            <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1">
-              {quest.stack.map((entry, index) => (
-                <span key={entry} className="flex items-center gap-2">
-                  <span className="label text-[0.58rem]">{entry}</span>
-                  {index < quest.stack.length - 1 ? (
-                    <span className="text-[var(--line-strong)]">/</span>
-                  ) : null}
-                </span>
-              ))}
-            </div>
-
-            <div className="mt-auto flex items-center justify-between gap-4 border-t border-[var(--line)] pt-3">
-              <div className="flex gap-1" aria-hidden="true">
-                {Array.from({ length: 5 }).map((_, index) => (
-                  <span
-                    key={index}
-                    className={`tick ${index < quest.progress ? 'tick-on' : ''}`}
-                  />
-                ))}
-              </div>
-              <span className="label text-[0.54rem]">{quest.last}</span>
-            </div>
-          </article>
+          </li>
         ))}
-      </div>
-
-      <p className="annotation mt-6">
-        The archive is deliberately uneven. Some things shipped; some taught me enough and stopped.
-      </p>
+      </ul>
     </PageIntro>
   );
 }
