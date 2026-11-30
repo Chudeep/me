@@ -1,4 +1,4 @@
-import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from 'next/font/google';
+import { Caveat, IBM_Plex_Sans, Newsreader } from 'next/font/google';
 import SiteChrome from './components/site-chrome';
 import './globals.css';
 
@@ -17,10 +17,10 @@ const plexSans = IBM_Plex_Sans({
   display: 'swap',
 });
 
-const plexMono = IBM_Plex_Mono({
+const caveat = Caveat({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-mono',
+  weight: ['500'],
+  variable: '--font-hand',
   display: 'swap',
 });
 
@@ -39,8 +39,8 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${newsreader.variable} ${plexSans.variable} ${plexMono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className={`${newsreader.variable} ${plexSans.variable} ${caveat.variable}`}>
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

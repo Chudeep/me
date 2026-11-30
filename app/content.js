@@ -4,15 +4,8 @@ export const navItems = [
   { label: 'Wunderkammern', shortLabel: 'Wunder', href: '/wunderkammern' },
 ];
 
-export const surfaces = [
-  { id: 'paper', label: 'Paper', color: '#f4efe4' },
-  { id: 'chalk', label: 'Chalk', color: '#f1f1ec' },
-  { id: 'night', label: 'Night', color: '#0d2425' },
-];
-
 export const experience = [
   {
-    index: '01',
     company: 'Yubi',
     role: 'Lead Software Engineer',
     year: '2024 —',
@@ -23,7 +16,6 @@ export const experience = [
     external: true,
   },
   {
-    index: '02',
     company: 'Northern Arc Capital',
     role: 'Senior Associate Technology',
     year: '2021 — 24',
@@ -34,7 +26,6 @@ export const experience = [
     external: true,
   },
   {
-    index: '03',
     company: 'Memorang',
     role: 'Software Engineer',
     year: '2019 — 20',
@@ -45,7 +36,6 @@ export const experience = [
     external: true,
   },
   {
-    index: '04',
     company: 'Access Healthcare Services',
     role: 'AI Intern',
     year: '2017',
@@ -57,66 +47,48 @@ export const experience = [
 
 export const sideQuests = [
   {
-    id: 'SQ-006',
-    status: 'SHIPPED',
+    status: 'Shipped',
     title: 'Whatsinthebox?',
     year: '2020 —',
     body: 'A small app for the times you cannot decide what to watch. Open the box; let it choose.',
     stack: ['Next.js', 'TypeScript'],
     href: 'https://whatsinthebox.vercel.app',
     external: true,
-    last: 'live on Vercel',
-    progress: 5,
   },
   {
-    id: 'SQ-005',
-    status: 'ARCHIVED',
+    status: 'Archived',
     title: 'Artificial Medical Assistant',
     year: 'College',
     body: 'An Android assistant that tracks medicine intake, reads vitals from Fitbit bands, and connects patients with nearby volunteers in an emergency.',
     stack: ['Android', 'Fitbit'],
-    last: 'college archive',
-    progress: 4,
   },
   {
-    id: 'SQ-004',
-    status: 'ARCHIVED',
+    status: 'Archived',
     title: 'Social Network',
     year: 'College',
     body: 'A PHP social network that connects people by interests, with a friend recommendation system built on social-network analysis.',
     stack: ['PHP', 'MySQL'],
-    last: 'college archive',
-    progress: 3,
   },
   {
-    id: 'SQ-003',
-    status: 'ARCHIVED',
+    status: 'Archived',
     title: 'Facial emotion recognition',
     year: 'College',
     body: 'A deep-learning classifier for 26 complex and compound emotions, trained on the CFEE dataset.',
     stack: ['Python', 'TensorFlow', 'OpenCV'],
-    last: 'college archive',
-    progress: 4,
   },
   {
-    id: 'SQ-002',
-    status: 'ARCHIVED',
+    status: 'Archived',
     title: '3D models from drone images',
     year: '2017',
     body: 'Processed drone photos of construction sites into 3D models, then analysed them for defects using neural nets.',
     stack: ['Python', 'OpenCV', 'Neural nets'],
-    last: '2017 archive',
-    progress: 4,
   },
   {
-    id: 'SQ-001',
-    status: 'SHIPPED',
+    status: 'Shipped',
     title: 'This website',
     year: '2026',
     body: 'A personal field-notes site in Next.js and Tailwind, set in Newsreader and IBM Plex.',
     stack: ['Next.js', 'Tailwind'],
-    last: 'updated today',
-    progress: 5,
   },
 ];
 
@@ -124,12 +96,10 @@ export const education = [
   {
     title: 'B.E. Computer Science and Engineering',
     detail: 'SSN College of Engineering · 2015—2019',
-    status: 'DEGREE',
   },
   {
     title: 'Shree Niketan Matriculation School',
     detail: '2006—2015',
-    status: 'SCHOOL',
   },
 ];
 
@@ -137,22 +107,14 @@ export const recognition = [
   {
     title: 'National Finalist',
     detail: 'Robotryst · IIT Delhi',
-    status: 'FINALIST',
   },
   {
     title: 'State Finalist',
     detail: 'Mathematics and Science Olympiads',
-    status: 'FINALIST',
   },
   {
     title: 'Best College Team',
     detail: 'Madras Quiz · among 500 teams',
-    status: 'WINNER',
-  },
-  {
-    title: 'International Space Camp',
-    detail: 'NASA · Commander, Space Flight Simulator · 2010',
-    status: 'TRAINEE',
   },
 ];
 
