@@ -1,7 +1,7 @@
 export const navItems = [
-  { label: 'About', shortLabel: 'About', href: '/about' },
-  { label: 'Side quests', shortLabel: 'Quests', href: '/side-quests' },
-  { label: 'Wunderkammern', shortLabel: 'Wunder', href: '/wunderkammern' },
+  { label: 'About', href: '/about' },
+  { label: 'Side quests', href: '/side-quests' },
+  { label: 'Wunderkammern', href: '/wunderkammern' },
 ];
 
 export const experience = [

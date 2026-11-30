@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Lets phones on the home network run the development server's scripts.
+  // It has no effect on the production site.
+  allowedDevOrigins: ['192.168.0.*'],
   async redirects() {
     return [
       {

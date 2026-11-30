@@ -34,12 +34,18 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#f4efe4',
+  themeColor: '#efeadf',
+  colorScheme: 'only light',
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
+      <head>
+        {/* The site has one light theme. This asks the Dark Reader extension to leave it
+            alone; its edits also break React's hydration. */}
+        <meta name="darkreader-lock" />
+      </head>
       <body className={`${newsreader.variable} ${plexSans.variable} ${caveat.variable}`}>
         <SiteChrome>{children}</SiteChrome>
       </body>

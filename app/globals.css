@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f4efe4;
+  --paper: #efeadf;
   --paper-2: #ece5d7;
   --ink: #142c2d;
   --ink-soft: #405654;
@@ -11,12 +11,12 @@
   --line: rgba(20, 44, 45, 0.16);
   --line-strong: rgba(20, 44, 45, 0.42);
   --wash: rgba(14, 91, 87, 0.05);
-  --grain: 0.16;
-  --grain-blend: multiply;
 }
 
 @layer base {
   html {
+    /* One light theme everywhere: ask browsers not to darken or recolour it. */
+    color-scheme: only light;
     scroll-behavior: smooth;
   }
 
@@ -67,6 +67,13 @@
 
     .rocket-flying {
       display: none;
+    }
+
+    .night-point,
+    .night-bloom,
+    .night-burst,
+    .night-found text {
+      animation: none !important;
     }
 
     .rocket-parked {
@@ -123,6 +130,86 @@
       grid-template-columns: 13rem minmax(0, 1fr);
       gap: 2.5rem;
     }
+  }
+
+  /* One slow, even ease shared by every part, so they move together. */
+  .wordmark {
+    --glide: 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+    position: relative;
+    display: flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    color: var(--petrol);
+    transition: padding var(--glide);
+  }
+
+  .logo {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    transition:
+      width var(--glide),
+      height var(--glide),
+      margin var(--glide),
+      translate var(--glide);
+  }
+
+  /* A column that closes to nothing, so the name slides into the C. */
+  .wordmark-name {
+    display: grid;
+    grid-template-columns: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-columns var(--glide),
+      opacity var(--glide);
+  }
+
+  .wordmark-name > span {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 1.25rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .wordmark-speck {
+    position: absolute;
+    top: calc(50% - 0.181rem);
+    left: 1.35rem;
+    width: 0.362rem;
+    height: 0.362rem;
+    border-radius: 9999px;
+    background-color: currentColor;
+    transition:
+      top var(--glide),
+      left var(--glide),
+      width var(--glide),
+      height var(--glide);
+  }
+
+  .wordmark-open {
+    padding-right: 0.4rem;
+  }
+
+  .wordmark-open .logo {
+    width: 1.13rem;
+    height: 1.13rem;
+    margin-right: -0.2rem;
+    translate: 0 -0.09rem;
+  }
+
+  .wordmark-open .wordmark-name {
+    grid-template-columns: 1fr;
+    opacity: 1;
+  }
+
+  .wordmark-open .wordmark-speck {
+    top: calc(50% + 0.1rem);
+    left: calc(100% - 0.25rem);
+    width: 0.25rem;
+    height: 0.25rem;
   }
 
   .topbar {
@@ -260,77 +347,287 @@
     background-color: var(--petrol);
   }
 
-  /* Side quests: a trunk down the left, one branch per quest. */
-  .quest {
+  /* Side quests: a kid with a telescope under a night sky. */
+  .night {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .night .margin-note {
+    color: var(--petrol-soft);
+  }
+
+  .night :focus-visible {
+    outline-color: var(--paper);
+  }
+
+  .night-stage {
     position: relative;
-    display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr);
-    gap: 0.75rem;
   }
 
-  .quest::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(4.8px - 0.75px);
-    width: 1.5px;
-    background-color: var(--petrol);
+  .night-scene {
+    position: relative;
   }
 
-  .quest:last-child::before {
-    bottom: auto;
-    height: 0.7rem;
+  .night-scene > svg {
+    display: block;
+    width: 100%;
+    touch-action: manipulation;
+    user-select: none;
   }
 
-  .branch {
-    width: 3rem;
-    height: 0.9rem;
-    margin-top: 0.7rem;
-    overflow: visible;
-    fill: none;
-    stroke: var(--petrol);
-    stroke-width: 2.5;
+  .night-wide {
+    display: none;
   }
 
-  .branch-faded {
-    stroke-dasharray: 2 6;
-    stroke-linecap: round;
+  /* Phones held sideways get the wide drawing too; the tall one would not fit. */
+  @media (min-width: 700px), (min-width: 560px) and (orientation: landscape) {
+    .night-wide {
+      display: block;
+    }
+
+    .night-narrow {
+      display: none;
+    }
   }
 
-  .branch-end {
-    fill: var(--petrol);
+  /* Larger lettering where the drawing is scaled down, so names stay readable. */
+  .night-narrow .night-star text {
+    font-size: 18px;
   }
 
-  .branch-open {
+  @media (max-width: 1099px) {
+    .night-wide .night-star text {
+      font-size: 20px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .night-wide .night-star text {
+      font-size: 24px;
+    }
+  }
+
+  .night-story h2 {
+    scroll-margin: 8rem 0 7rem;
+  }
+
+  .night-dust {
+    fill: var(--paper);
+    opacity: 0.4;
+  }
+
+  .moon {
     fill: var(--paper);
   }
 
-  @media (min-width: 768px) {
-    .quest {
-      grid-template-columns: 8rem minmax(0, 1fr);
-      gap: 2rem;
-    }
+  .sight {
+    fill: none;
+    stroke: var(--paper);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 7;
+    opacity: 0.7;
+    pointer-events: none;
+  }
 
-    .quest::before {
-      left: calc(12.8px - 0.75px);
-    }
+  .night-star {
+    cursor: pointer;
+  }
 
-    .quest:last-child::before {
-      display: none;
-    }
+  .night-hit {
+    fill: transparent;
+  }
 
-    .branch {
-      width: 8rem;
-      height: 2.4rem;
-      margin-top: 0;
-      stroke-width: 1;
+  .night-point {
+    fill: var(--paper);
+    animation: blink 1.1s ease-in-out infinite;
+  }
+
+  .meteor {
+    fill: none;
+    stroke: var(--paper);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    pointer-events: none;
+    animation: meteor 1.3s ease-in both;
+  }
+
+  .meteor-tail {
+    stroke-opacity: 0.4;
+  }
+
+  .night-found {
+    pointer-events: none;
+  }
+
+  .night-bloom {
+    fill: var(--paper);
+    animation: bloom 0.6s cubic-bezier(0.22, 1.6, 0.36, 1) both;
+  }
+
+  .night-burst {
+    fill: none;
+    stroke: var(--paper);
+    stroke-width: 1.5;
+    opacity: 0;
+    animation: burst 0.9s ease-out;
+  }
+
+  .night-burst-late {
+    animation-delay: 0.25s;
+  }
+
+  .night-found text {
+    animation: appear 0.4s ease 0.2s both;
+  }
+
+  .night-footer summary {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .night-star text {
+    fill: var(--paper);
+    font-family: var(--font-serif), Georgia, serif;
+    font-size: 15px;
+    text-anchor: middle;
+  }
+
+  .hill {
+    fill: color-mix(in srgb, var(--ink) 45%, black);
+    stroke: var(--petrol-soft);
+    stroke-width: 1.5;
+  }
+
+  .tripod,
+  .kid-limb,
+  .kid-body {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .tripod {
+    stroke: var(--petrol-soft);
+  }
+
+  .kid-limb {
+    stroke: var(--paper);
+  }
+
+  .kid-body {
+    stroke: color-mix(in srgb, var(--petrol-soft) 60%, var(--petrol));
+  }
+
+  .kid-head {
+    fill: var(--paper);
+  }
+
+  .kid-hair {
+    fill: var(--petrol);
+  }
+
+  .tube {
+    fill: var(--petrol);
+    stroke: var(--paper);
+    stroke-width: 2;
+  }
+
+  .tripod-joint {
+    fill: var(--paper);
+  }
+
+  .scope-handle {
+    position: absolute;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 9999px;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .scope-handle:active {
+    cursor: grabbing;
+  }
+
+  .scope-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--petrol-soft);
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .scope-btn:hover {
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  .night-story {
+    padding: 1.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .night-story {
+      padding-inline: 2.5rem;
     }
+  }
+
+  /* Very wide screens have room for the story on the ground, beside the kid,
+     without covering any star. */
+  @media (min-width: 1360px) {
+    .night-story {
+      position: absolute;
+      right: 2%;
+      bottom: 3%;
+      width: min(30rem, 46%);
+      border: 1px solid var(--petrol-soft);
+      padding: 1rem 1.25rem;
+      background-color: color-mix(in srgb, var(--ink) 94%, transparent);
+    }
+  }
+
+  .night-footer {
+    display: grid;
+    gap: 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--paper) 25%, transparent);
+    padding: 1.5rem;
+  }
+
+  .finder {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.75rem;
+  }
+
+  .finder button {
+    display: flex;
+    gap: 0.5rem;
+    padding-block: 0.3rem;
+    text-align: left;
+    opacity: 0.75;
+    cursor: pointer;
+  }
+
+  .finder button:hover,
+  .finder button[aria-pressed='true'] {
+    opacity: 1;
+  }
+
+  .finder button[aria-pressed='true'] {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
 
   /* Wunderkammern: drawers of different sizes in one frame. */
   .cabinet {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
     border: 2px solid var(--ink);
     padding: 0.5rem;
@@ -364,6 +661,18 @@
     font-family: var(--font-serif), Georgia, serif;
     font-size: 1.6rem;
     font-style: italic;
+  }
+
+  /* The longest drawer name has to fit the narrowest phones. */
+  @media (max-width: 399px) {
+    .drawer {
+      padding-inline: 0.75rem;
+    }
+
+    .drawer-plate {
+      padding-inline: 0.75rem;
+      font-size: 1.35rem;
+    }
   }
 
   .drawer-blank {
@@ -476,6 +785,101 @@
     font-style: italic;
     fill: var(--petrol);
   }
+
+  /* The trail is scaled down on smaller screens, so enlarge its lettering. */
+  @media (max-width: 399px) {
+    .map-label {
+      font-size: 14.5px;
+    }
+
+    .map-note {
+      font-size: 16px;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1099px) {
+    .map-label {
+      font-size: 19px;
+    }
+
+    .map-note {
+      font-size: 21px;
+    }
+  }
+
+  /* Comfortable tap targets for touch screens and narrow windows. */
+  @media (pointer: coarse), (max-width: 767px) {
+    .nav-link {
+      display: inline-flex;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      align-items: center;
+    }
+
+    .nav-link::after {
+      bottom: 0.4rem;
+    }
+
+    .text-link {
+      display: inline-flex;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      align-items: center;
+    }
+
+    .title-link {
+      padding-block: 0.45rem;
+    }
+
+    .finder button {
+      min-height: 2.75rem;
+      align-items: center;
+    }
+
+    .scope-btn {
+      min-height: 2.75rem;
+    }
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.1;
+  }
+}
+
+@keyframes meteor {
+  from {
+    opacity: 0;
+    translate: 0 0;
+  }
+
+  30% {
+    opacity: 0.45;
+  }
+
+  to {
+    opacity: 0;
+    translate: var(--travel) 0;
+  }
+}
+
+@keyframes bloom {
+  from {
+    scale: 0.1;
+  }
+}
+
+@keyframes burst {
+  from {
+    opacity: 0.9;
+    scale: 0.2;
+  }
+
+  to {
+    opacity: 0;
+    scale: 2.6;
+  }
 }
 
 @keyframes trail-draw {
@@ -496,15 +900,4 @@
   to {
     opacity: 1;
   }
-}
-
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: var(--grain);
-  mix-blend-mode: var(--grain-blend);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
 }

@@ -43,7 +43,7 @@ const layouts = {
 };
 
 /* Drawn pointing right, so it can be rotated to follow the trail. */
-function RocketShape() {
+export function RocketShape() {
   return (
     <g className="rocket">
       <path d="M-11 -3 L-19 0 L-11 3" className="rocket-flame" />

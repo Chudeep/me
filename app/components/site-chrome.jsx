@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Wordmark from './wordmark';
 import { contactLinks, navItems } from '../content';
-import { Logo } from './ui';
 
 function isExternal(link) {
   return link.external ?? /^https?:\/\//.test(link.href);
@@ -13,8 +13,6 @@ export default function SiteChrome({ children }) {
   const pathname = usePathname();
   return (
     <div className="min-h-screen">
-      <div aria-hidden="true" className="grain" />
-
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[70] focus:bg-[var(--ink)] focus:px-3 focus:py-2 focus:text-[0.65rem] focus:uppercase focus:tracking-[0.14em] focus:text-[var(--paper)]"
@@ -23,13 +21,8 @@ export default function SiteChrome({ children }) {
       </a>
 
       <header className="topbar sticky top-0 z-40">
-        <div className="shell flex h-16 items-center justify-between gap-6">
-          <Link href="/" className="flex shrink-0 items-center gap-3">
-            <Logo className="h-5 w-5 text-[var(--petrol)]" />
-            <span className="serif text-lg">
-              Chudeep Shankar
-            </span>
-          </Link>
+        <div className="shell flex h-14 items-center justify-between gap-6 md:h-16">
+          <Wordmark />
 
           <div className="flex items-center">
             <nav className="hidden items-center gap-5 md:flex" aria-label="Primary">
@@ -48,7 +41,7 @@ export default function SiteChrome({ children }) {
         </div>
 
         <div className="border-t border-[var(--line)] md:hidden">
-          <nav className="shell flex gap-4 overflow-x-auto py-2.5" aria-label="Primary mobile">
+          <nav className="shell flex justify-between gap-3 overflow-x-auto sm:justify-start sm:gap-6" aria-label="Primary mobile">
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -56,7 +49,7 @@ export default function SiteChrome({ children }) {
                 className="nav-link shrink-0"
                 aria-current={pathname === item.href ? 'page' : undefined}
               >
-                {item.shortLabel ?? item.label}
+                {item.label}
               </Link>
             ))}
           </nav>

@@ -4,7 +4,7 @@ import InterestMap from './components/interest-map';
 export default function HomePage() {
   return (
     <main id="main" className="shell pt-14 md:pt-20">
-      <h1 className="display max-w-5xl text-balance text-[clamp(3rem,7vw,6rem)]">
+      <h1 className="display max-w-5xl text-balance text-[clamp(min(3rem,13vw),7vw,6rem)]">
         A curious speck in pursuit of interestingness.
       </h1>
 
