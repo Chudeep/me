@@ -24,7 +24,7 @@ The site has one surface, Paper, driven by CSS variables on the root element.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--paper` | `#f4efe4` | Base surface |
+| `--paper` | `#efeadf` | Base surface |
 | `--paper-2` | `#ece5d7` | Recessed surface, notices |
 | `--ink` | `#142c2d` | Primary text, rules, filled buttons |
 | `--ink-soft` | `#405654` | Long-form body copy |
@@ -34,8 +34,6 @@ The site has one surface, Paper, driven by CSS variables on the root element.
 | `--line` | `rgba(20, 44, 45, 0.16)` | Hairline rules |
 | `--line-strong` | `rgba(20, 44, 45, 0.42)` | Section rules, card borders |
 | `--wash` | `rgba(14, 91, 87, 0.05)` | Row hover |
-| `--grain` | `0.16` | Grain opacity |
-| `--grain-blend` | `multiply` | Grain blend mode |
 
 ## 4. Typography
 
@@ -56,23 +54,24 @@ The site has one surface, Paper, driven by CSS variables on the root element.
 - Shell: `width: min(100% - 2.5rem, 76rem)`, with wider gutters at `640px` and `1024px`.
 - `.spread`: a `13rem` margin column beside the text from `768px`; stacked below.
 - About work history: `.route`, roles as stops on a vertical trail, with the speck at the current role.
-- Side quests: `.quest`, one branch per quest. Solid with a filled end for shipped; dotted with an open end for archived. The status is also written out.
+- Side quests: a night scene (`app/components/night-sky.jsx`), the one dark area on the site. Project stars are as small as the background stars and only blink; no names show in the sky. The visitor finds one by swinging the telescope onto it (or tapping it, or using arrow keys), and it blooms, shows its name and opens its story. A collapsed list is the way past the search. A faint shooting star crosses the upper sky at irregular intervals of 4 to 14 seconds. All blinking, bursts and shooting stars are off for reduced motion. There is a wide and a narrow drawing; add a star position to both for each new quest, keeping star angles from the telescope a few degrees apart.
 - Wunderkammern: `.cabinet`, drawers of different sizes. Blank drawers are decorative and hidden from assistive technology.
 - Left-aligned throughout.
 
 ## 6. Components
 
-- **Logo:** a broken C ring with a speck outside the mouth. Used in the header and `app/icon.svg`.
+- **Logo:** a bold broken C ring with a speck outside the mouth, as in `app/icon.svg`.
+- **Wordmark** (`app/components/wordmark.jsx`): the mark's C is the first letter of the name, all in petrol, with the speck as a full stop. On scroll the name slides into the C and the speck glides back beside it; mouse hover or keyboard focus brings the name out.
 - **Trail** (`app/components/interest-map.jsx`): solid line for the path so far, a large speck for the present, dotted line for what is ahead. It has a wide and a narrow drawing; update both together.
 - **Topbar:** sticky translucent paper, wordmark, sentence-case nav with an underline for the current page.
 - **Page intro and Section:** a large headline, then margin headings beside content.
 - **Links:** underlined by default. Only the title of an entry is linked; external titles carry a small arrow.
 - **Button:** `btn-ink`, one per view, no arrow.
-- **Grain:** fixed noise layer, opacity `0.16`, multiply, never animated.
+- **No texture overlay:** the background is flat, because blended overlays render differently across phone browsers. The site declares `color-scheme: only light`. A `darkreader-lock` meta tag keeps the Dark Reader extension from recolouring it.
 
 ## 7. Motion
 
-One moment only: on the cover a rocket flies the trail once (3.5s), drawing it, then parks just past the speck, pointing ahead. It never loops. No scroll reveals or entrance fades elsewhere. Reduced motion shows the finished drawing with the rocket parked.
+One moment only: on the cover a rocket flies the trail once (3.5s), drawing it, then parks just past the speck, pointing ahead. It never loops. The header name and speck glide together over 0.75s. No scroll reveals or entrance fades elsewhere; on Side quests the project stars blink and the telescope swings to the chosen star. Reduced motion shows the finished drawing with the rocket parked.
 
 ## 8. Voice
 
@@ -150,6 +149,12 @@ Do not hard-code colours in components; use CSS variables.
 - Keep secondary text at `--muted` only when it is genuinely secondary; body copy uses `--ink-soft` or `--ink`.
 - Respect `prefers-reduced-motion`.
 - Do not rely on hover for essential information.
+
+### Small screens
+
+- Check 320px, 390px, and a phone held sideways.
+- Tap targets are at least about 44px on touch screens.
+- Scaled drawings need larger lettering so names stay at 11px or more.
 
 ## 11. Implementation notes
 
